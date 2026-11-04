@@ -189,6 +189,8 @@ dialog.lb::backdrop{background:rgba(15,15,15,.92)}
 .team .wp-col{min-width:0}
 .team figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .team figure img[src*="pucky"]{aspect-ratio:1/1}
+.team figure{overflow:hidden}
+.team figure img[src*="marie-111"]{transform:scale(1.5);transform-origin:47% 12%}
 
 .sizer .count{margin-right:14px;letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
 
