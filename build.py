@@ -487,7 +487,7 @@ def build_aktuell():
 # ---------- Feste Seiten ----------
 STATIC = {
  "uber-uns": ("/ueber-uns/", "Über uns", "Das Büro SPALINK-SIEVERS LandschaftsArchitekten in Hannover: seit 1991 Freiraumplanung für Wohnungsbau, Spielplätze, Schulen, Plätze und Gärten.", "/ueber-uns/"),
- "team": ("/team/", "Team", "Das Team von SPALINK-SIEVERS LandschaftsArchitekten in Hannover – Landschaftsarchitektinnen, Landschaftsarchitekten und Architekt.", "/team/"),
+ "team": ("/team/", "Team", "Lernen Sie das Team von SPALINK-SIEVERS LandschaftsArchitekten in Hannover kennen: Landschaftsarchitektinnen, Landschaftsarchitekten und Architekt – Ihre Ansprechpartner mit direkter Durchwahl.", "/team/"),
  "kontakt": ("/kontakt/", "Kontakt", "Kontakt zu SPALINK-SIEVERS LandschaftsArchitekten, Alte Herrenhäuser Str. 28, 30419 Hannover, Telefon 0511 979 259-0.", "/kontakt/"),
  "johanna-sievers": ("/johanna-sievers/", "Johanna Sievers", "Dipl.-Ing. Johanna Sievers, Landschaftsarchitektin BDLA – Gründerin von SPALINK-SIEVERS LandschaftsArchitekten in Hannover.", "/ueber-uns/"),
  "wettbewerbe": ("/wettbewerbe/", "Wettbewerbe", "Wettbewerbe und Auszeichnungen von SPALINK-SIEVERS LandschaftsArchitekten.", "/ueber-uns/"),
@@ -496,6 +496,9 @@ STATIC = {
  "impressum": ("/impressum/", "Impressum", "Impressum von SPALINK-SIEVERS LandschaftsArchitekten.", None),
  "datenschutzerklaerung": ("/datenschutz/", "Datenschutz", "Datenschutzerklärung von SPALINK-SIEVERS LandschaftsArchitekten.", None),
 }
+# Seitentitel (Browser/Google), falls abweichend von der Überschrift, und Einleitungssatz unter der Überschrift
+SEO_TITLE = {"team": "Team – LandschaftsArchitekten in Hannover"}
+LEAD = {"team": "Wir sind ein Team aus Landschaftsarchitektinnen, Landschaftsarchitekten und einem Architekten in Hannover-Herrenhausen. Hier finden Sie Ihre Ansprechpartner mit direkter Durchwahl."}
 LEGAL_EXTRA = """
 <h2 id="hosting">Hosting</h2>
 <div class="prose"><p>Diese Website wird bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Deutschland, gehostet. Beim Aufruf der Website verarbeitet der Hoster die oben unter „Beim Besuch der Website“ genannten Zugriffsdaten (Server-Logfiles) in unserem Auftrag. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der sicheren und zuverlässigen Bereitstellung der Website. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.</p></div>
@@ -520,8 +523,9 @@ def build_static():
         extra = {'team': ' team', 'kontakt': ' kontakt'}.get(p["slug"], '')
         h1 = "Presse" if p["slug"] == "veroeffentlichungen" else title
         sub = subnav_presse("/veroeffentlichungen/") if p["slug"] == "veroeffentlichungen" else ""
-        body = f'<div class="page"><div class="wrap content{extra}"><h1>{E(h1)}</h1>{sub}{content}</div></div>'
-        layout(path, title, desc, body, active, jsonld=ORG if p["slug"] in ("kontakt", "uber-uns") else None)
+        lead = f'<p class="lead">{E(LEAD[p["slug"]])}</p>' if p["slug"] in LEAD else ""
+        body = f'<div class="page"><div class="wrap content{extra}"><h1>{E(h1)}</h1>{lead}{sub}{content}</div></div>'
+        layout(path, SEO_TITLE.get(p["slug"], title), desc, body, active, jsonld=ORG if p["slug"] in ("kontakt", "uber-uns") else None)
 
 # ---------- Startseite ----------
 HERO = [  # Start mit Herbst, danach Winter und weiter durch die Jahreszeiten
