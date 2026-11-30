@@ -487,7 +487,7 @@ def build_aktuell():
 # ---------- Feste Seiten ----------
 STATIC = {
  "uber-uns": ("/ueber-uns/", "Über uns", "Das Büro SPALINK-SIEVERS LandschaftsArchitekten in Hannover: seit 1991 Freiraumplanung für Wohnungsbau, Spielplätze, Schulen, Plätze und Gärten.", "/ueber-uns/"),
- "team": ("/team/", "Team", "Lernen Sie das Team von SPALINK-SIEVERS LandschaftsArchitekten in Hannover kennen: Landschaftsarchitektinnen, Landschaftsarchitekten und Architekt – Ihre Ansprechpartner mit direkter Durchwahl.", "/team/"),
+ "team": ("/team/", "Team", "Das Team von SPALINK-SIEVERS LandschaftsArchitekten in Hannover: Landschaftsarchitektinnen, Landschaftsarchitekten und Architekt – mit direkter Durchwahl.", "/team/"),
  "kontakt": ("/kontakt/", "Kontakt", "Kontakt zu SPALINK-SIEVERS LandschaftsArchitekten, Alte Herrenhäuser Str. 28, 30419 Hannover, Telefon 0511 979 259-0.", "/kontakt/"),
  "johanna-sievers": ("/johanna-sievers/", "Johanna Sievers", "Dipl.-Ing. Johanna Sievers, Landschaftsarchitektin BDLA – Gründerin von SPALINK-SIEVERS LandschaftsArchitekten in Hannover.", "/ueber-uns/"),
  "wettbewerbe": ("/wettbewerbe/", "Wettbewerbe", "Wettbewerbe und Auszeichnungen von SPALINK-SIEVERS LandschaftsArchitekten.", "/ueber-uns/"),
@@ -551,8 +551,8 @@ def build_home(entries):
 <div class="section-head"><h2>Aktuell</h2><a class="more" href="/aktuell/">Alle Beiträge →</a></div>
 <ul>{news}</ul>
 </div></div>'''
-    layout("/", "SPALINK- SIEVERS LandschaftsArchitekten Hannover",
-           "Auftragsspektrum: u.a. private Hausgärten, Stadtplätze, Spielplätze, Schulhöfe, Außenanlagen von Kindergärten, Verwaltungsgebäuden, öffentlichen Grünanlagen, Parks.",
+    layout("/", "SPALINK-SIEVERS LandschaftsArchitekten in Hannover",
+           "Landschaftsarchitektur in Hannover seit 1991: Freianlagen für Wohnungsbau, Spielplätze, Schulhöfe, Kitas, Stadtplätze, Parks und private Hausgärten.",
            body, None, og_image=largest(HERO[0]),
            jsonld=[ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE + "/"}])
 
